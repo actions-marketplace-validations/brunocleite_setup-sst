@@ -5,10 +5,8 @@ updates:
     schedule:
       interval: weekly
     groups:
-      actions-minor:
-        update-types:
-          - minor
-          - patch
+      actions:
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /
@@ -17,10 +15,13 @@ updates:
     groups:
       npm-development:
         dependency-type: development
-        update-types:
-          - minor
-          - patch
+        update-types: [minor, patch]
       npm-production:
         dependency-type: production
-        update-types:
-          - patch
+        update-types: [minor, patch]
+    # The next major of each @actions/* package is ESM-only, which ncc cannot
+    # bundle for a node24 action. Majors must be adopted deliberately, not by
+    # an automated PR. See "_dependencyNotes" in package.json.
+    ignore:
+      - dependency-name: '@actions/*'
+        update-types: ['version-update:semver-major']
